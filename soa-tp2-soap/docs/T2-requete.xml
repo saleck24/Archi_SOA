@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"
+            xmlns:e="urn:universite:effectifs">
+  <s:Header>
+    <c:correlationId xmlns:c="urn:universite:trace">req-02</c:correlationId>
+  </s:Header>
+  <s:Body>
+    <e:effectif>
+      <filiere>M1-IA</filiere>
+      <annee>2026-2027</annee>
+    </e:effectif>
+  </s:Body>
+</s:Envelope>

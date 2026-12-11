@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="urn:universite:effectifs" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="urn:universite:effectifs">
+
+<xs:element name="EffectifsFault" nillable="true" type="tns:EffectifsFaultInfo"></xs:element>
+
+<xs:element name="effectif" type="tns:effectif"></xs:element>
+
+<xs:element name="effectifResponse" type="tns:effectifResponse"></xs:element>
+
+<xs:complexType name="effectif">
+<xs:sequence>
+<xs:element name="filiere" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="annee" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="effectifResponse">
+<xs:sequence>
+<xs:element name="nombreInscrits" type="xs:int"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="EffectifsFaultInfo">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>
