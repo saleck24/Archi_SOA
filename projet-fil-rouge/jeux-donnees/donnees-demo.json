@@ -1,0 +1,15 @@
+{
+  "eligibilites_B": [
+    { "ref": "SOC-001", "eligible": true, "categorie": "BOURSES_PRIORITAIRE" },
+    { "ref": "SOC-002", "eligible": false, "categorie": "NON_ADMISSIBLE" },
+    { "ref": "SOC-003", "eligible": true, "categorie": "BOURSES_STANDARD" }
+  ],
+  "exemple_requete_A_nominale": {
+    "refEtudiant": "ETU-001",
+    "refSociale": "SOC-001"
+  },
+  "exemple_requete_A_refus": {
+    "refEtudiant": "ETU-002",
+    "refSociale": "SOC-002"
+  }
+}

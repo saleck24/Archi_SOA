@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: API Ministère A - Enseignement Supérieur (Demandes de bourses)
+  version: 1.0.0
+  description: Reçoit et suit les demandes de bourse, orchestre les appels vers B et C.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /api/v1/demandes-bourses:
+    get:
+      summary: Lister toutes les demandes de bourse
+      responses:
+        '200':
+          description: Liste des dossiers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DemandeBourse'
+    post:
+      summary: Créer une demande de bourse et exécuter le parcours interservices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NouvelleDemande'
+      responses:
+        '201':
+          description: Dossier créé (ACCEPTEE ou REFUSEE selon éligibilité)
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemandeBourse'
+        '400':
+          description: Requête invalide (champ obligatoire manquant)
+        '502':
+          description: Erreur ou indisponibilité d'un service distant (B ou C)
+  /api/v1/demandes-bourses/{id}:
+    get:
+      summary: Consulter un dossier de bourse par identifiant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Détail du dossier
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemandeBourse'
+        '404':
+          description: Dossier introuvable
+components:
+  schemas:
+    NouvelleDemande:
+      type: object
+      required: [refEtudiant, refSociale]
+      properties:
+        refEtudiant:
+          type: string
+          example: ETU-001
+        refSociale:
+          type: string
+          example: SOC-001
+    DemandeBourse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: DOS-001
+        refEtudiant:
+          type: string
+        refSociale:
+          type: string
+        statut:
+          type: string
+          enum: [ACCEPTEE, REFUSEE, INDETERMINEE]
+        montantMRU:
+          type: integer
+        refEngagement:
+          type: string
+          nullable: true
+        motif:
+          type: string
+          nullable: true

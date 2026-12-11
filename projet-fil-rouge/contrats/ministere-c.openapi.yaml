@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: API Ministère C - Finances (Engagements budgétaires)
+  version: 1.0.0
+  description: Enregistrement et consultation d'engagements budgétaires simulés.
+servers:
+  - url: http://127.0.0.1:8082
+paths:
+  /api/v1/engagements:
+    post:
+      summary: Enregistrer un engagement budgétaire simulé
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NouvelEngagement'
+      responses:
+        '201':
+          description: Engagement créé
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Engagement'
+        '400':
+          description: Paramètres invalides
+  /api/v1/engagements/{id}:
+    get:
+      summary: Consulter un engagement budgétaire
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Engagement trouvé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Engagement'
+        '404':
+          description: Engagement introuvable
+components:
+  schemas:
+    NouvelEngagement:
+      type: object
+      required: [refDossier, montantMRU]
+      properties:
+        refDossier:
+          type: string
+          example: DOS-001
+        montantMRU:
+          type: integer
+          example: 5000
+    Engagement:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ENG-001
+        refDossier:
+          type: string
+        montantMRU:
+          type: integer
+        statut:
+          type: string
+          example: ENGAGE

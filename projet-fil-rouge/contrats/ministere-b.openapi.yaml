@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: API Ministère B - Affaires Sociales (Éligibilités)
+  version: 1.0.0
+  description: Référentiel en lecture seule des catégories d'éligibilité sociale fictives.
+servers:
+  - url: http://127.0.0.1:8081
+paths:
+  /api/v1/eligibilites:
+    get:
+      summary: Lister les cas synthétiques d'éligibilité
+      responses:
+        '200':
+          description: Liste des références d'éligibilité
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Eligibilite'
+  /api/v1/eligibilites/{ref}:
+    get:
+      summary: Consulter l'éligibilité sociale d'une référence
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Éligibilité trouvée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Eligibilite'
+        '404':
+          description: Référence sociale inconnue
+components:
+  schemas:
+    Eligibilite:
+      type: object
+      properties:
+        ref:
+          type: string
+          example: SOC-001
+        eligible:
+          type: boolean
+        categorie:
+          type: string
+          example: BOURSES_PRIORITAIRE
